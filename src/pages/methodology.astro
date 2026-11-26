@@ -1,0 +1,64 @@
+---
+import Page from '../layouts/Page.astro';
+import { MARKET } from '../data/site';
+---
+<Page title="Methodology: How NairaLoanCalc Calculates Loans, APR and PAYE"
+  description="The exact formulas behind every NairaLoanCalc calculator: reducing balance, flat rate, APR from cash received, effective annual rate, rounding and 2026 PAYE."
+  h1="Our methodology"
+  lead="No Nigerian rule prescribes how to calculate an APR or round a schedule, so we publish ours. Every formula is covered by automated tests against reference values."
+  eyebrow="Methodology" crumbs={[{ name: 'Methodology', href: '/methodology' }]} article
+  sources={[
+    { label: 'IFRS 9: Effective interest method', url: 'https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2024/issued/ifrs9.html' },
+    { label: 'PwC Tax Summaries: Nigeria, taxes on personal income', url: 'https://taxsummaries.pwc.com/nigeria/individual/taxes-on-personal-income', date: '2026-05-29' },
+    { label: 'PwC Tax Summaries: Nigeria, deductions', url: 'https://taxsummaries.pwc.com/nigeria/individual/deductions', date: '2026-05-29' },
+    { label: 'BusinessDay: Step-by-step PAYE calculation', url: 'https://businessday.ng/news/article/step-by-step-calculation-what-to-know-about-deductions-and-personal-income-tax/', date: '2026-01-14' },
+    { label: 'Streamsowers & Köhn: VAT under the Nigeria Tax Act 2025', url: 'https://www.legal500.com/intelligence/nigeria/tax/examination-of-the-value-added-tax-provisions-under-the-nigeria-tax-act-2025' },
+  ]}>
+  <h2>Quoted rates</h2>
+  <p>A quoted rate is treated as <strong>nominal for its period</strong>. Converting between periods is simple scaling: 24% a year = 2% a month; 0.5% a day = 0.5 × 365 ÷ 12 ≈ 15.21% a month (actual/365 day count). This matches how Nigerian lenders quote.</p>
+
+  <h2>Reducing balance (annuity)</h2>
+  <p>Equal instalments: <code>payment = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</code>, where <em>P</em> is the principal, <em>r</em> the rate per repayment period and <em>n</em> the number of repayments. Each period’s interest = opening balance × <em>r</em>.</p>
+  <h2>Flat rate</h2>
+  <p>Total interest = <em>P</em> × <em>r</em> × <em>n</em>, spread evenly across instalments. Interest never falls as you repay.</p>
+  <h2>Grace (moratorium) periods</h2>
+  <p>During an interest-only grace period you pay opening balance × <em>r</em>; the full principal is then amortised over the remaining periods.</p>
+
+  <h2>Rounding</h2>
+  <p>Each schedule row is rounded to the kobo, as lenders print statements. The <strong>final instalment absorbs rounding</strong>, so the closing balance is exactly ₦0.00 and the principal column always sums to the amount borrowed.</p>
+
+  <h2>True yearly cost (APR) and effective annual rate</h2>
+  <p>We follow the logic of the IFRS 9 effective interest method and the direction of the CBN’s 2026 draft Guide to Charges: fees integral to the loan are part of its cost. We find the periodic rate <em>i</em> that makes the <strong>cash you actually receive</strong> (principal minus upfront fees and deductions) equal to the present value of every repayment, solved numerically by bisection:</p>
+  <p><code>cash received = Σ payment<sub>k</sub> ÷ (1 + i)<sup>k</sup></code></p>
+  <p>Then <strong>APR = i × periods per year</strong> and <strong>effective annual rate = (1 + i)<sup>periods per year</sup> − 1</strong>. For single-payment loan-app loans we report the effective rate, because borrowers typically roll these over. We always show the naira cost for the actual tenure alongside the yearly figure.</p>
+
+  <h2>Our cost ratings</h2>
+  <ul>
+    <li><span class="chip v-fair">Fair</span> true yearly cost at or below the CBN average maximum lending rate ({MARKET.maxLending.value}%, {MARKET.maxLending.month}).</li>
+    <li><span class="chip v-exp">Expensive</span> above that and up to 100% a year.</li>
+    <li><span class="chip v-pred">Very high cost</span> above 100% a year.</li>
+  </ul>
+  <p>Ratings describe price only, not whether a lender is licensed or behaves well.</p>
+
+  <h2>Fees, VAT and stamp duty</h2>
+  <p>Interest on loans is exempt from VAT under the Nigeria Tax Act 2025. The Nigeria Revenue Service has said VAT applies to bank fees and charges; no source we found addresses loan origination fees specifically, so enter any VAT your lender charges as part of the fees. The ₦50 stamp duty on electronic transfers of ₦10,000 or more (paid by the sender) is not included.</p>
+
+  <h2>PAYE (Nigeria Tax Act 2025, from 1 January 2026)</h2>
+  <p>Chargeable income = gross income − pension − NHF − NHIS − life insurance premiums − interest on an owner-occupied home loan − rent relief (lower of 20% of annual rent or ₦500,000). Bands: first ₦800,000 at 0%, next ₦2.2m at 15%, next ₦9m at 18%, next ₦13m at 21%, next ₦25m at 23%, above ₦50m at 25%. Minimum-wage earners (₦70,000 a month or less) are exempt. By default we apply pension and NHF to gross pay; enter pensionable and basic pay for a more exact figure.</p>
+
+  <h2>Reference tests</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Case</th><th class="num">Expected</th></tr></thead>
+    <tbody>
+      <tr><td>₦100,000 at 12% a year, 12 months, reducing</td><td class="num">₦8,884.88 / month</td></tr>
+      <tr><td>₦1,000,000 at 6% a year, 30 years</td><td class="num">₦5,995.51 / month</td></tr>
+      <tr><td>₦500,000 at 24% a year, 12 months, reducing</td><td class="num">₦47,279.80 / month</td></tr>
+      <tr><td>Same with ₦5,000 deducted upfront</td><td class="num">APR ≈ 25.97%</td></tr>
+      <tr><td>₦500,000 at 4% a month flat, 12 months</td><td class="num">₦61,666.67 / month; APR ≈ 79.38%</td></tr>
+      <tr><td>₦100,000 at 0.15% a day, 30 days, ₦2,000 fee</td><td class="num">Effective ≈ 118.4% a year</td></tr>
+      <tr><td>PAYE: chargeable income ₦3,102,000</td><td class="num">₦348,360 a year</td></tr>
+      <tr><td>PAYE: chargeable income ₦50,000,000</td><td class="num">₦10,430,000 a year</td></tr>
+    </tbody>
+  </table></div>
+  <p>Found an error? <a href="/contact">Tell us</a>. Corrections are published with the date.</p>
+</Page>

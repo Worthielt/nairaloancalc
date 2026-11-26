@@ -1,0 +1,51 @@
+---
+import { SITE, isPlaceholder, formatDate } from '../data/site';
+const has = (v: string) => !isPlaceholder(v);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="/" style="color:#fff"><span class="mark" style="background:var(--brand)">₦</span><span>NairaLoanCalc<b>.ng</b></span></a>
+        <p style="margin:12px 0 0;max-width:340px">Free, independent loan and money calculators for Nigerians. Not a lender. Not a broker. No commission from lenders.</p>
+        <div class="ident">
+          <span>Operated by {SITE.company}{has(SITE.cacNumber) && <> · CAC {SITE.cacNumber}</>}</span>
+          {has(SITE.address) && <span>{SITE.address}</span>}
+          <span><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{has(SITE.whatsapp) && <> · WhatsApp {SITE.whatsapp}</>}</span>
+        </div>
+      </div>
+      <div><h2>Calculators</h2><ul>
+        <li><a href="/calculators/loan-repayment">Loan repayment</a></li>
+        <li><a href="/calculators/compare-loans">Compare offers</a></li>
+        <li><a href="/calculators/loan-app-cost">Loan app cost</a></li>
+        <li><a href="/calculators/paye-tax">PAYE tax 2026</a></li>
+        <li><a href="/calculators">All calculators</a></li>
+      </ul></div>
+      <div><h2>Research</h2><ul>
+        <li><a href="/loan-apps">Loan apps</a></li>
+        <li><a href="/banks">Bank loans &amp; rates</a></li>
+        <li><a href="/lenders">Types of lenders</a></li>
+        <li><a href="/government-loans">Government schemes</a></li>
+        <li><a href="/rates">Today's key rates</a></li>
+      </ul></div>
+      <div><h2>Protect yourself</h2><ul>
+        <li><a href="/your-rights">Your rights as a borrower</a></li>
+        <li><a href="/loan-app-safety">Loan app safety</a></li>
+        <li><a href="/how-to-complain">How to complain</a></li>
+        <li><a href="/credit-report">Free credit report</a></li>
+        <li><a href="/guides">Guides</a> · <a href="/blog">Blog</a></li>
+      </ul></div>
+      <div><h2>Company</h2><ul>
+        <li><a href="/about">About us</a></li>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© {new Date().getFullYear()} NairaLoanCalc.ng. Figures are estimates, not financial advice. Confirm every term with your lender in writing before you sign.</span>
+      <span>Content last reviewed {formatDate(SITE.lastReviewed)}</span>
+    </div>
+  </div>
+</footer>

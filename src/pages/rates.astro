@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import { MARKET, formatDate } from '../data/site';
+---
+<Page title="Interest Rates in Nigeria Today: MPR, Lending Rates, T-Bills"
+  description={`Nigeria's key interest rates: CBN MPR ${MARKET.mpr.value}%, average prime ${MARKET.primeLending.value}% and maximum lending rate ${MARKET.maxLending.value}%, 364-day T-bill ${MARKET.tbill364.value}%. What they mean for your loan.`}
+  h1="Key interest rates in Nigeria"
+  lead="The benchmark rates that drive what banks and lenders charge you, with sources and dates."
+  eyebrow="Rates" crumbs={[{ name: 'Rates', href: '/rates' }]}
+  sources={[
+    { label: 'P.M. News: CBN keeps interest rate at 23%', url: 'https://pmnewsnigeria.com/2026/11/24/cbn-keeps-interest-rate-at-23-as-mpc-maintains-tight-monetary-stance/', date: '2026-11-24' },
+    { label: 'ThisDay: Average maximum lending rate rises to 32.62%', url: 'https://www.thisdaylive.com/2026/10/26/despite-cut-in-mpr-average-maximum-lending-rate-rises-to-32-62/', date: '2026-10-26' },
+    { label: 'Nairametrics: 364-day NTB stop rate', url: 'https://nairametrics.com/2026/11/12/ntb-investors-pour-n1-08-trillion-on-364-day-bill-179-85-of-n600-billion-offer/', date: '2026-11-12' },
+  ]}>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Rate</th><th class="num">Value</th><th>As at</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>CBN Monetary Policy Rate</td><td class="num">{MARKET.mpr.value}%</td><td>{formatDate(MARKET.mpr.date)}</td><td>{MARKET.mpr.source}</td></tr>
+      <tr><td>Average prime lending rate</td><td class="num">{MARKET.primeLending.value}%</td><td>{MARKET.primeLending.month}</td><td>{MARKET.primeLending.source}</td></tr>
+      <tr><td>Average maximum lending rate</td><td class="num">{MARKET.maxLending.value}%</td><td>{MARKET.maxLending.month}</td><td>{MARKET.maxLending.source}</td></tr>
+      <tr><td>364-day Treasury bill (stop rate)</td><td class="num">{MARKET.tbill364.value}%</td><td>{formatDate(MARKET.tbill364.date)}</td><td>{MARKET.tbill364.source}</td></tr>
+    </tbody>
+  </table></div>
+  <h2>What these mean for you</h2>
+  <ul>
+    <li><strong>MPR</strong> is the CBN’s benchmark. When it falls, bank lending rates usually follow, but slowly. After the September 2026 cut from 26.5% to 23%, the average maximum lending rate actually rose.</li>
+    <li><strong>The maximum lending rate</strong> is close to what banks charge ordinary borrowers. We treat a true yearly cost at or below it as “fair”.</li>
+    <li><strong>T-bill rates</strong> are a useful benchmark for savings: a savings or money-market product paying much less is a poor deal.</li>
+  </ul>
+  <p>The CBN Monetary Policy Committee meets about every two months. We update this page after each decision.</p>
+</Page>

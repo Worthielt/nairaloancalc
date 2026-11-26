@@ -1,0 +1,25 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE, isPlaceholder } from '../data/site';
+const has = (v: string) => !isPlaceholder(v);
+---
+<Page title="Privacy Policy | NairaLoanCalc" description="How NairaLoanCalc handles your data under the Nigeria Data Protection Act 2023: calculations stay on your device, no BVN, no accounts."
+  h1="Privacy policy" lead="Short version: your calculations never leave your device, and we never ask for your BVN, bank or card details."
+  crumbs={[{ name: 'Privacy', href: '/privacy' }]}>
+  <h2>Who is responsible</h2>
+  <p>The data controller is {SITE.company}{has(SITE.cacNumber) && <> ({SITE.cacNumber})</>}{has(SITE.address) && <>, {SITE.address}</>}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We process personal data in line with the Nigeria Data Protection Act 2023 and the NDPC’s General Application and Implementation Directive.</p>
+  <h2>Calculations</h2>
+  <p>All calculations run in your browser. The numbers you type are not sent to our servers. If you share a result link, the inputs are included in that link, so share it only with people you choose.</p>
+  <h2>Saved results</h2>
+  <p>“Save on this device” stores results in your browser’s local storage. We cannot see them. Clear them any time from the <a href="/saved">saved results</a> page or your browser settings. We do not offer user accounts.</p>
+  <h2>Contact messages</h2>
+  <p>If you email us, we use your name, email and message only to reply. We keep messages for up to 12 months and never share them with lenders.</p>
+  <h2>Analytics and cookies</h2>
+  <p>We may use privacy-friendly, aggregated analytics to understand which pages are useful. We do not use advertising cookies without your consent and do not sell data.</p>
+  <h2>What we never collect</h2>
+  <p>BVN, NIN, bank account or card numbers, PINs, passwords or bank logins. Anyone asking for these in our name is not us.</p>
+  <h2>Your rights</h2>
+  <p>Under the NDPA you can ask to access, correct or delete personal data we hold, object to processing, and complain to the Nigeria Data Protection Commission. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>; we respond within 30 days.</p>
+  <h2>Changes</h2>
+  <p>We will post updates here with the review date shown above.</p>
+</Page>

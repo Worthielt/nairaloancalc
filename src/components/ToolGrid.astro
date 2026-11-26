@@ -1,0 +1,45 @@
+---
+import { TOOLS, CATEGORY_LABEL, type Category } from '../lib/tools';
+interface Props { search?: boolean }
+const { search = true } = Astro.props;
+const cats = Object.entries(CATEGORY_LABEL) as [Category, string][];
+---
+<div class="tool-grid-root">
+  {search && (
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px">
+      <div class="presets" style="padding:0" role="group" aria-label="Filter by category">
+        <button type="button" class="on" data-cat="all">All</button>
+        {cats.map(([k, l]) => <button type="button" data-cat={k}>{l}</button>)}
+      </div>
+      <label class="input" style="width:320px;max-width:100%"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search e.g. loan app, mortgage, tax" aria-label="Search calculators" data-q /></label>
+    </div>
+  )}
+  <div class="grid g4" data-grid>
+    {TOOLS.map((t) => (
+      <a class="card" href={`/calculators/${t.slug}`} data-c={t.category} data-text={`${t.name} ${t.intro}`.toLowerCase()} style={t.popular ? 'border-color:#F1C7AE' : ''}>
+        <span class="ic" aria-hidden="true">₦</span>
+        <h3>{t.name}</h3>
+        <p>{t.intro.length > 120 ? t.intro.slice(0, 117) + '…' : t.intro}</p>
+        <span class="tag">{t.popular ? '★ Most used' : CATEGORY_LABEL[t.category]}</span>
+      </a>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.tool-grid-root').forEach((root) => {
+    let cat = 'all';
+    const q = root.querySelector<HTMLInputElement>('[data-q]');
+    const apply = () => {
+      const term = (q?.value || '').toLowerCase().trim();
+      root.querySelectorAll<HTMLElement>('[data-grid] .card').forEach((c) => {
+        c.hidden = !((cat === 'all' || c.dataset.c === cat) && c.dataset.text!.includes(term));
+      });
+    };
+    q?.addEventListener('input', apply);
+    root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.cat!;
+      root.querySelectorAll('[data-cat]').forEach((x) => x.classList.toggle('on', x === b));
+      apply();
+    }));
+  });
+</script>

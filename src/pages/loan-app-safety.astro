@@ -1,0 +1,48 @@
+---
+import Page from '../layouts/Page.astro';
+import { LENDERS_REVIEW } from '../data/lenders';
+---
+<Page title="Loan App Safety in Nigeria: Red Flags & Debt-Shaming"
+  description="Check a Nigerian loan app is legal, spot predatory red flags, deal with debt-shaming and harassment, and avoid the multiple-loan-app debt trap."
+  h1="Loan app safety guide"
+  lead="Debt-shaming and harassment of borrowers’ contacts are the most documented harms from loan apps in Nigeria. Here is how to protect yourself before and after you borrow."
+  eyebrow="Protect yourself" crumbs={[{ name: 'Loan app safety', href: '/loan-app-safety' }]} article
+  sources={[
+    { label: 'TechCabal: NDPC battles three loan-shark breaches daily', url: 'https://techcabal.com/2025/09/10/nigerias-ndpc-battles-three-loan-shark-breaches-daily/', date: '2025-09-10' },
+    { label: 'Nairametrics: NDPC investigating over 400 loan-app privacy cases', url: 'https://nairametrics.com/2024/03/28/loan-apps-ndpc-investigating-over-400-cases-of-privacy-breaches/', date: '2024-03-28' },
+    { label: 'Nairametrics: Unregistered loan apps shift to APK as FCCPC delists 47', url: 'https://nairametrics.com/2024/06/12/unregistered-loan-apps-in-nigeria-shift-to-apk-as-fccpc-delists-47-from-play-store/', date: '2024-06-12' },
+    { label: 'BusinessDay: Digital loans, digital trauma', url: 'https://businessday.ng/pro/article/digital-loans-digital-trauma-inside-nigerias-lending-boom-and-its-toll-on-mental-health/' },
+    { label: 'TechCabal: How Nigerian digital lenders are tackling rising defaults', url: 'https://techcabal.com/2025/08/11/how-nigerian-digital-lenders-are-tackling-rising-defaults/', date: '2025-08-11' },
+    { label: 'Google Play: Financial services policy', url: 'https://support.google.com/googleplay/android-developer/answer/9876821?hl=en' },
+    { label: 'FCCPC: Digital lending regulations press release', url: 'https://www.fccpc.gov.ng/media/press-releases/digital-lending-fccpc-tackles-abuses-issues-landmark-regulations/', date: '2025-09-03' },
+  ]}>
+  <h2 id="fccpc-register">1. Check the lender is approved</h2>
+  <p>Every digital consumer lender must be approved by the FCCPC under the DEON Regulations 2025. Find the <em>legal lender’s</em> name in the app’s terms, then search it on the <a href={LENDERS_REVIEW.registerUrl} rel="nofollow noopener" target="_blank">FCCPC register of digital lenders</a>. Note the date you checked, because the register changed several times in 2026.</p>
+
+  <h2>2. Red flags: walk away if you see these</h2>
+  <ul>
+    <li>The app asks for access to your <strong>contacts, photos, call logs or location</strong>. Google Play bans this for loan apps.</li>
+    <li>It is offered only as an <strong>APK download</strong> or via WhatsApp/Telegram links. Many delisted operators moved to APKs after the FCCPC had 47 apps removed from Google Play in 2024.</li>
+    <li>It wants an <strong>“approval”, “insurance” or “processing” fee before</strong> you receive anything.</li>
+    <li>It will not tell you the <strong>full cost in writing</strong> before disbursement. DEON requires it.</li>
+    <li>You received money <strong>you did not apply for</strong>. Unsolicited loans are banned.</li>
+    <li>Repayment is due in <strong>under 61 days</strong> on a Play Store app. That breaches Google’s policy.</li>
+  </ul>
+
+  <h2>3. Know the real cost</h2>
+  <p>“0.5% a day” is about 15% a month and 182.5% a year before fees and compounding. Use the <a href="/calculators/loan-app-cost">loan app true-cost calculator</a> and compare with a bank or cooperative.</p>
+
+  <h2>4. Avoid the multi-app debt trap</h2>
+  <p>Borrowing from one app to repay another (“stacking”) multiplies fees. Lenders increasingly report defaults to credit bureaus, so missed payments can follow you to your bank. If you owe several apps, list every loan with its true cost and use the <a href="/calculators/debt-payoff">debt payoff planner</a> to focus extra money on the most expensive one.</p>
+
+  <h2>5. If you are being harassed or shamed</h2>
+  <ol>
+    <li><strong>Keep evidence:</strong> screenshots of messages, call logs, and messages your contacts received.</li>
+    <li><strong>Write to the lender</strong> citing the DEON Regulations’ ban on debt-shaming and contacting third parties.</li>
+    <li><strong>Report to the FCCPC</strong> (complaints portal or lenderstaskforce@fccpc.gov.ng) and, for misuse of your data, the Nigeria Data Protection Commission.</li>
+    <li>If threats involve violence or defamation, you can also report to the police. You still owe a lawful debt, but harassment is not lawful collection.</li>
+  </ol>
+  <p><a class="btn btn-primary" href="/how-to-complain">Full complaint guide →</a></p>
+
+  <div class="callout">The NDPC was investigating more than 400 loan-app privacy cases in March 2024 and reported receiving about three digital-lender complaints a day in September 2025. You are not alone, and complaining works best with evidence.</div>
+</Page>

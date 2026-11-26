@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE, isPlaceholder } from '../data/site';
+const has = (v: string) => !isPlaceholder(v);
+---
+<Page title="About NairaLoanCalc: Independent Loan Calculators for Nigerians"
+  description="Who runs NairaLoanCalc.ng, how we are funded, and why we are independent of every lender in Nigeria."
+  h1="About NairaLoanCalc"
+  lead="An independent Nigerian website that helps people understand the true cost of borrowing before they sign."
+  eyebrow="About us" crumbs={[{ name: 'About', href: '/about' }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About NairaLoanCalc', url: `${SITE.url}/about` }]}>
+  <h2>Why we exist</h2>
+  <p>Nigerian lenders quote prices per day, per month, per year, flat or reducing, with fees deducted before you receive a kobo. The headline number rarely tells you what you will pay. We turn every offer into one honest figure, the true yearly cost, and the naira you will actually repay.</p>
+
+  <h2>Who we are</h2>
+  <p>NairaLoanCalc.ng is operated by {SITE.company}{has(SITE.cacNumber) && <>, registered with the Corporate Affairs Commission ({SITE.cacNumber})</>}{has(SITE.address) && <>, {SITE.address}</>}.</p>
+  <p>Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{has(SITE.whatsapp) && <> · WhatsApp {SITE.whatsapp}</>}</p>
+
+  <h2>What we are not</h2>
+  <ul>
+    <li>We are <strong>not a lender, broker or loan agent</strong>. We do not arrange, approve or guarantee loans.</li>
+    <li>We take <strong>no commission</strong> from any lender and have no affiliate links to lenders.</li>
+    <li>We do <strong>not rank</strong> lenders as “best” or “worst”. We publish facts with sources.</li>
+    <li>Nothing here is financial advice.</li>
+  </ul>
+
+  <h2>How we stay free</h2>
+  <p>The site may carry clearly labelled advertising. Advertisers never influence calculations or content, and we do not accept advertising from lenders that are not approved by the FCCPC or licensed by the CBN.</p>
+
+  <h2>How we work</h2>
+  <p>Read our <a href="/methodology">methodology</a> (formulas and tests) and <a href="/editorial-policy">editorial policy</a> (sources, corrections, independence).</p>
+</Page>

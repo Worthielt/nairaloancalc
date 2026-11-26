@@ -1,0 +1,48 @@
+---
+import Base from './Base.astro';
+import { SITE, formatDate } from '../data/site';
+
+interface Source { label: string; url: string; date?: string }
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lead?: string;
+  eyebrow?: string;
+  crumbs: { name: string; href: string }[];
+  updated?: string;
+  sources?: Source[];
+  wide?: boolean;
+  article?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, h1, lead, eyebrow, crumbs, updated = SITE.lastReviewed, sources = [], wide = false, article = false, jsonLd = [], noindex } = Astro.props;
+const ld = [...jsonLd];
+if (article) {
+  ld.push({
+    '@context': 'https://schema.org', '@type': 'Article', headline: h1, description,
+    dateModified: updated, inLanguage: 'en-NG',
+    author: { '@type': 'Organization', name: `${SITE.name} editorial team`, url: `${SITE.url}/about` },
+    publisher: { '@id': `${SITE.url}/#org` }, mainEntityOfPage: SITE.url + crumbs[crumbs.length - 1].href,
+  });
+}
+---
+<Base title={title} description={description} crumbs={crumbs} jsonLd={ld} ogType={article ? 'article' : 'website'} modifiedTime={updated} noindex={noindex}>
+  <div class="page-head"><div class="wrap">
+    <ol class="crumbs"><li><a href="/">Home</a></li>{crumbs.slice(0, -1).map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ol>
+    {eyebrow && <span class="eyebrow" style="display:block;margin-top:14px">{eyebrow}</span>}
+    <h1>{h1}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <p class="meta-line">Last reviewed {formatDate(updated)} · <a href="/editorial-policy">How we research</a></p>
+  </div></div>
+  <div class={`wrap ${wide ? '' : 'narrow'}`} style="padding-top:32px;padding-bottom:24px">
+    <div class="prose"><slot /></div>
+    {sources.length > 0 && (
+      <div class="sources">
+        <strong>Sources</strong>
+        <ol>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a>{s.date && ` (${formatDate(s.date)})`}</li>)}</ol>
+      </div>
+    )}
+  </div>
+</Base>

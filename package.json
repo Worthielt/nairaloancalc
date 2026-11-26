@@ -1,0 +1,30 @@
+{
+  "name": "nairaloancalc",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "seo-check": "node scripts/seo-check.mjs",
+    "verify": "vitest run && astro build && node scripts/seo-check.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.14",
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

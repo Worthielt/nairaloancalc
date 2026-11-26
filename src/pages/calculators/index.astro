@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolGrid from '../../components/ToolGrid.astro';
+import { TOOLS } from '../../lib/tools';
+import { SITE } from '../../data/site';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Nigerian loan and money calculators',
+  itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/calculators/${t.slug}`, name: t.name })),
+}];
+---
+<Base title="Loan & Money Calculators for Nigerians: Free, No Sign-up"
+  description={`${TOOLS.length} free calculators for Nigerians: loan repayment, loan app true cost, compare offers, salary loans, mortgage (NHF), PAYE tax 2026, take-home pay and savings.`}
+  crumbs={[{ name: 'Calculators', href: '/calculators' }]} jsonLd={jsonLd}>
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">{TOOLS.length} free calculators</span>
+    <h1>Loan and money calculators</h1>
+    <p class="lead">Every calculator runs on your device, uses published formulas and is checked against reference values. No sign-up, no BVN, nothing uploaded.</p>
+  </div></div>
+  <section><div class="wrap"><ToolGrid /></div></section>
+</Base>

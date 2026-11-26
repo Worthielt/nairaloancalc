@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import ToolGrid from '../components/ToolGrid.astro';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lead">The page may have moved. Try one of our calculators or the <a href="/">homepage</a>.</p></div></div>
+  <section><div class="wrap"><ToolGrid search={false} /></div></section>
+</Base>

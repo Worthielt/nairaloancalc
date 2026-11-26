@@ -1,0 +1,53 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { listPosts, type Post } from '../../lib/wp';
+import { SITE } from '../../data/site';
+
+const page = Math.max(1, Number(Astro.url.searchParams.get('page')) || 1);
+let posts: Post[] = [];
+let pages = 1;
+let failed = false;
+try {
+  ({ posts, pages } = await listPosts(page));
+} catch {
+  failed = true;
+}
+if (!failed && page > 1 && posts.length === 0) return Astro.redirect('/blog', 302);
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+const title = page > 1 ? `Blog: Page ${page}` : 'Blog: Loans, Money & Consumer Rights in Nigeria';
+---
+<Base title={title} description="News, analysis and practical advice on borrowing, loan apps, bank rates, tax and consumer rights in Nigeria."
+  path={page > 1 ? `/blog?page=${page}` : '/blog'} crumbs={[{ name: 'Blog', href: '/blog' }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'Blog', name: `${SITE.name} blog`, url: `${SITE.url}/blog` }]}>
+  <div class="page-head"><div class="wrap">
+    <ol class="crumbs"><li><a href="/">Home</a></li></ol>
+    <h1>Blog</h1>
+    <p class="lead">News, analysis and practical advice on borrowing in Nigeria.</p>
+  </div></div>
+  <section><div class="wrap">
+    {failed && <div class="callout warn">Our blog is temporarily unavailable. Please try again in a few minutes. The <a href="/guides">guides</a> and <a href="/calculators">calculators</a> are working normally.</div>}
+    {!failed && posts.length === 0 && <p>No posts yet. Check back soon, or read our <a href="/guides">guides</a>.</p>}
+    <div class="grid g3">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.slug}`} style="padding:0;overflow:hidden">
+          {p.image && <img src={p.image.url} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%" />}
+          <div style="padding:18px;display:flex;flex-direction:column;gap:8px">
+            {p.categories[0] && <span class="eyebrow">{p.categories[0].name}</span>}
+            <h2 style="font:700 20px/1.25 var(--serif)">{p.title}</h2>
+            <p>{p.excerpt.slice(0, 160)}{p.excerpt.length > 160 ? '…' : ''}</p>
+            <span class="tag">{p.author} · {fmt(p.date)}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    {pages > 1 && (
+      <nav aria-label="Blog pages" style="display:flex;gap:10px;justify-content:center;margin-top:28px">
+        {page > 1 && <a class="btn btn-ghost btn-sm" rel="prev" href={page === 2 ? '/blog' : `/blog?page=${page - 1}`}>← Newer</a>}
+        <span class="hint" style="align-self:center">Page {page} of {pages}</span>
+        {page < pages && <a class="btn btn-ghost btn-sm" rel="next" href={`/blog?page=${page + 1}`}>Older →</a>}
+      </nav>
+    )}
+  </div></section>
+</Base>

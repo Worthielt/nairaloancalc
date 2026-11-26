@@ -1,0 +1,65 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Your Rights as a Borrower in Nigeria: DEON & CBN Rules"
+  description="What Nigerian lenders must and must not do: FCCPC DEON Regulations 2025, CBN consumer protection, the 1% fee cap, GSI limits, credit reports and data rights."
+  h1="Your rights as a borrower in Nigeria"
+  lead="Plain-English summary of the rules lenders must follow, and what you can do when they don’t."
+  eyebrow="Know your rights" crumbs={[{ name: 'Your rights', href: '/your-rights' }]} article
+  sources={[
+    { label: 'FCCPC: Digital lending: FCCPC tackles abuses, issues landmark regulations', url: 'https://www.fccpc.gov.ng/media/press-releases/digital-lending-fccpc-tackles-abuses-issues-landmark-regulations/', date: '2025-09-03' },
+    { label: 'BusinessDay / Stren & Blan: Understanding the DEON Regulations 2025', url: 'https://businessday.ng/news/legal-business/article/understanding-fccpcs-deon-consumer-lending-regulations-2025-compliance-strategies-for-digital-lenders/' },
+    { label: 'AllAfrica: Court upholds FCCPC digital lending regulations', url: 'https://allafrica.com/stories/202607210105.html', date: '2026-07-21' },
+    { label: 'Vanguard: FCCPC, court injunction and DEON suspension', url: 'https://www.vanguardngr.com/2026/06/fccpc-licenses-4-airtime-lenders-while-court-injunction-and-deon-suspension-remain-in-force/', date: '2026-06-01' },
+    { label: 'CBN: Consumer Protection Regulations 2019', url: 'https://www.CBN.gov.ng/Out/2019/CCD/CBN%20Consumer%20Protection%20Regulations.pdf', date: '2019-12-01' },
+    { label: 'CBN: Guide to Charges (effective 1 Jan 2020)', url: 'https://www.cbn.gov.ng/Out/2022/CCD/Guide%20to%20Charges%20by%20Banks%20Other%20Financial%20and%20Non-Financial%20Institutions%20eff%20Jan%201%202020.pdf' },
+    { label: 'CBN: GSI Operational Guidelines (Individuals)', url: 'https://www.cbn.gov.ng/Out/2020/CCD/CBN%20-%20Operational%20Guidelines%20on%20Global%20Standing%20Instructions%20GSI%20-%20Individuals.pdf' },
+    { label: 'Lendsqr: Nigeria Credit Reporting Act explained', url: 'https://blog.lendsqr.com/everything-to-know-about-the-nigeria-credit-reporting-act/' },
+    { label: 'DLA Piper: NDPC issues GAID', url: 'https://privacymatters.dlapiper.com/2025/06/nigeria-ndpc-issues-gaid-key-compliance-insights/', date: '2025-06-01' },
+    { label: 'Google Play: Financial services policy', url: 'https://support.google.com/googleplay/android-developer/answer/9876821?hl=en' },
+  ]}>
+  <div class="callout">This is general information, not legal advice. Where sources disagree we say so.</div>
+
+  <h2>Digital lenders: the FCCPC DEON Regulations 2025</h2>
+  <p>The Federal Competition and Consumer Protection Commission’s <strong>Digital, Electronic, Online or Non-Traditional (DEON) Consumer Lending Regulations 2025</strong> were made in July 2025 and replaced the 2022 interim framework. A Federal High Court suspended enforcement in April 2026, but on <strong>20 July 2026</strong> the court dismissed the challenge and upheld the regulations. They cover consumer loans through apps, websites, USSD, airtime/data credit and buy-now-pay-later.</p>
+  <h3>A digital lender must</h3>
+  <ul>
+    <li>Be approved by the FCCPC before lending.</li>
+    <li>Disclose all terms (interest, fees and charges for default) before you sign, and give you a copy of the agreement before the money is sent.</li>
+    <li>Provide a statement of your loan within 24 hours when you ask.</li>
+    <li>Respond to your complaint quickly (24–48 hours is reported in secondary sources).</li>
+    <li>Protect your data: approval requires a data protection impact assessment and audit.</li>
+  </ul>
+  <h3>A digital lender must not</h3>
+  <ul>
+    <li>Charge hidden fees or add fees after disbursement.</li>
+    <li>Give you a loan you did not ask for (“pre-approved” or unsolicited loans).</li>
+    <li>Shame you, send defamatory messages, or contact people in your phone book.</li>
+  </ul>
+  <p>Penalties for companies reach <strong>₦100 million or 1% of the previous year’s turnover</strong>, whichever is higher; directors can be disqualified for up to five years.</p>
+  <div class="callout warn"><strong>What DEON does not do.</strong> It sets no cap on interest rates. We found no cooling-off period, mandatory APR format or collection-hours limit in published summaries, so do not rely on these.</div>
+
+  <h2>Google Play rules for loan apps in Nigeria</h2>
+  <ul>
+    <li>Loan apps may not access your contacts, photos, videos, precise location, call logs or list of installed apps.</li>
+    <li>Personal loans requiring full repayment in 60 days or less are not allowed.</li>
+    <li>Apps must disclose the maximum APR and repayment range, and Nigerian lenders must show a verifiable FCCPC approval letter.</li>
+  </ul>
+
+  <h2>Bank and MFB borrowers: CBN rules</h2>
+  <ul>
+    <li><strong>Management fee capped at 1%</strong> of the loan, charged once (CBN Guide to Charges, in force since 1 January 2020).</li>
+    <li><strong>APR disclosure (proposed):</strong> an April 2026 exposure draft of a new Guide to Charges would require all lending costs to be quoted as an APR. Its final status was unclear at our last review.</li>
+    <li><strong>No early-liquidation fee</strong> on variable-rate consumer and SME loans (CBN Consumer Protection Regulations 2019).</li>
+    <li><strong>Complaints:</strong> banks must acknowledge within 3 days and resolve within about two weeks before you escalate to the CBN.</li>
+    <li><strong>Global Standing Instruction (GSI):</strong> a lending bank may recover overdue <em>principal and interest</em> (not penalty charges) from your accounts in other banks via your BVN. It is meant as a last resort.</li>
+  </ul>
+
+  <h2>Credit reports</h2>
+  <p>Under the Credit Reporting Act 2017 you can get a free credit report each year from each licensed bureau (CRC Credit Bureau, FirstCentral and CreditRegistry) and dispute wrong entries. <a href="/credit-report">How to get yours</a>.</p>
+
+  <h2>Your data</h2>
+  <p>The Nigeria Data Protection Act 2023 and the NDPC’s General Application and Implementation Directive (in force from September 2025) treat lenders as data controllers. They must have a lawful basis for using your data, keep it secure and use it only for stated purposes. Using your contacts to shame you breaches both DEON and data-protection rules.</p>
+
+  <p><a class="btn btn-primary" href="/how-to-complain">How to complain →</a></p>
+</Page>

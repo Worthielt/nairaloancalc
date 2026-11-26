@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Saved Results" description="Results you saved on this device." h1="Saved results" lead="Stored only in this browser. We cannot see them."
+  crumbs={[{ name: 'Saved results', href: '/saved' }]} noindex>
+  <div id="saved"><p class="hint">Loading…</p></div>
+  <p><button class="btn btn-ghost btn-sm" id="clear" type="button">Delete all saved results</button></p>
+  <script>
+    const host = document.getElementById('saved')!;
+    const render = () => {
+      const items: { name: string; url: string; headline: string; at: string }[] = JSON.parse(localStorage.getItem('nlc:saved') || '[]');
+      host.innerHTML = items.length
+        ? '<ul>' + items.map((i) => `<li><a href="${encodeURI(i.url)}">${i.name.replace(/</g, '&lt;')}</a>: ${i.headline.replace(/</g, '&lt;')} <span class="hint">(${new Date(i.at).toLocaleString('en-NG')})</span></li>`).join('') + '</ul>'
+        : '<p>No saved results yet. Use “Save on this device” on any calculator.</p>';
+    };
+    document.getElementById('clear')!.addEventListener('click', () => { localStorage.removeItem('nlc:saved'); render(); });
+    render();
+  </script>
+</Page>

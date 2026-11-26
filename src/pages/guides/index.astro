@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { formatDate } from '../../data/site';
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title="Loan Guides for Nigerian Borrowers: Plain English"
+  description="Plain-English guides to borrowing in Nigeria: flat vs reducing rates, monthly repayments, affordability, 2026 PAYE, how loans work and a loan glossary."
+  h1="Loan guides" lead="Understand the maths and the language of a loan before the lender explains it. Each guide links to a calculator so you can run your own numbers."
+  eyebrow="Guides" crumbs={[{ name: 'Guides', href: '/guides' }]} wide>
+  <div class="grid g3" style="margin-top:8px">
+    {guides.map((g) => (
+      <a class="card" href={`/guides/${g.id}`} style="text-decoration:none">
+        <h3 style="font:700 20px var(--serif)">{g.data.title}</h3>
+        <p>{g.data.description}</p>
+        <span class="tag">Updated {formatDate(g.data.updated)}</span>
+      </a>
+    ))}
+  </div>
+  <p style="margin-top:28px">Looking for news and analysis? Visit the <a href="/blog">blog</a>.</p>
+</Page>

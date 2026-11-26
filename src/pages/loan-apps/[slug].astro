@@ -1,0 +1,40 @@
+---
+import Page from '../../layouts/Page.astro';
+import { LENDERS, LENDERS_REVIEW } from '../../data/lenders';
+import { formatDate } from '../../data/site';
+export function getStaticPaths() {
+  return LENDERS.map((l) => ({ params: { slug: l.slug } }));
+}
+const l = LENDERS.find((x) => x.slug === Astro.params.slug)!;
+const rows: [string, string | undefined][] = [
+  ['Licensed lender', l.legalEntity], ['Licence type', l.licence], ['FCCPC status', l.fccpc],
+  ['Interest rate', l.rates], ['Loan amounts', l.amounts], ['Tenure', l.tenure], ['Fees', l.fees],
+];
+const latest = l.sources.map((s) => s.date).sort().at(-1);
+---
+<Page title={`${l.name}: Interest Rate, Lender & Licence (Nigeria)`}
+  description={`${l.name} loan facts: the licensed lender (${l.legalEntity.replace(/ \(.*\)/, '')}), reported rates and what to check before you borrow. Independent fact sheet.`.slice(0, 160)}
+  h1={`${l.name}: loan facts`}
+  lead={`An independent, neutral fact sheet. We are not affiliated with ${l.name} and earn nothing if you borrow.`}
+  eyebrow="Loan app fact sheet" crumbs={[{ name: 'Loan apps', href: '/loan-apps' }, { name: l.name, href: `/loan-apps/${l.slug}` }]}
+  updated={latest} sources={l.sources} article>
+  {l.verifiedOn
+    ? <div class="callout ok"><strong>Verified {formatDate(l.verifiedOn)}</strong> against the FCCPC register and app-store listing.</div>
+    : <div class="callout warn"><strong>Reported, not yet verified by us.</strong> These figures come from the sources below. Confirm the lender on the <a href={LENDERS_REVIEW.registerUrl} rel="nofollow noopener" target="_blank">FCCPC register</a> and read your actual offer before borrowing.</div>}
+  <div class="table-wrap"><table class="data-table"><tbody>
+    {rows.filter(([, v]) => v).map(([k, v]) => <tr><th scope="row" style="width:200px">{k}</th><td>{v}</td></tr>)}
+  </tbody></table></div>
+  {l.notes && <ul>{l.notes.map((n) => <li>{n}</li>)}</ul>}
+
+  <h2>Work out your real cost</h2>
+  <p>Enter the exact amount, rate, tenure and fees from your {l.name} offer into our <a href="/calculators/loan-app-cost">loan app true-cost calculator</a> (for daily or single-payment loans) or the <a href="/calculators/loan-repayment">loan repayment calculator</a> (for monthly instalments). Compare it with at least one other offer using <a href="/calculators/compare-loans">compare offers</a>.</p>
+
+  <h2>Your rights with any digital lender</h2>
+  <ul>
+    <li>All terms must be disclosed before you sign and a copy given to you before the money is sent (FCCPC DEON Regulations 2025).</li>
+    <li>No hidden or post-disbursement fees, and no loans you did not ask for.</li>
+    <li>No debt-shaming and no contacting people in your phone book.</li>
+    <li>You can ask for a statement of your loan, which must be provided within 24 hours.</li>
+  </ul>
+  <p>If these are breached: <a href="/how-to-complain">how to complain to the lender, the FCCPC and the CBN</a>.</p>
+</Page>

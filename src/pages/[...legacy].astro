@@ -1,0 +1,30 @@
+---
+/**
+ * Catch-all for paths without a page. Sends permanent (301) redirects from the old
+ * Hostinger AI Builder URLs so existing Google rankings and shared links carry over;
+ * everything else gets a real 404.
+ */
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import ToolGrid from '../components/ToolGrid.astro';
+import { TOOLS } from '../lib/tools';
+
+const REDIRECTS: Record<string, string> = {
+  '/faq': '/#faq',
+  '/login': '/saved',
+  '/signup': '/saved',
+  '/files': '/saved',
+  '/guides/how-loan-interest-is-calculated': '/guides/flat-vs-reducing-balance',
+  '/tools/insurance': '/calculators',
+};
+for (const t of TOOLS) for (const old of t.legacy ?? []) if (old !== '/') REDIRECTS[old] = `/calculators/${t.slug}`;
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const to = REDIRECTS[path];
+if (to) return Astro.redirect(to, 301);
+Astro.response.status = 404;
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lead">The page may have moved. Try one of our calculators or the <a href="/">homepage</a>.</p></div></div>
+  <section><div class="wrap"><ToolGrid search={false} /></div></section>
+</Base>

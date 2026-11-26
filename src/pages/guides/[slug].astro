@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getTool } from '../../lib/tools';
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+const tool = g.data.calculator ? getTool(g.data.calculator) : undefined;
+const others = (await getCollection('guides')).filter((x) => x.id !== g.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+<Page title={g.data.seoTitle} description={g.data.description} h1={g.data.title} eyebrow="Guide"
+  crumbs={[{ name: 'Guides', href: '/guides' }, { name: g.data.title, href: `/guides/${g.id}` }]}
+  updated={g.data.updated} sources={g.data.sources} article>
+  <Content />
+  {tool && <div class="callout ok"><strong>Run your own numbers:</strong> <a href={`/calculators/${tool.slug}`}>{tool.name} →</a></div>}
+  <h2>More guides</h2>
+  <ul>{others.map((o) => <li><a href={`/guides/${o.id}`}>{o.data.title}</a></li>)}</ul>
+</Page>

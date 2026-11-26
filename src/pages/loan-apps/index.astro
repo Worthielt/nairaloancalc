@@ -1,0 +1,47 @@
+---
+import Page from '../../layouts/Page.astro';
+import { LENDERS, LENDERS_REVIEW } from '../../data/lenders';
+---
+<Page title="Loan Apps in Nigeria 2026: Rates, Licences, What to Check"
+  description="Factual profiles of popular Nigerian loan apps: the licensed lender, reported interest rates, loan limits and FCCPC status, plus how to check any app."
+  h1="Loan apps in Nigeria: who really lends to you, and at what cost"
+  lead="Neutral fact sheets for popular loan apps. No rankings, no affiliate links. Just who the licensed lender is, what rates have been published or reported, and what to check before you borrow."
+  eyebrow="Loan apps" crumbs={[{ name: 'Loan apps', href: '/loan-apps' }]} wide
+  sources={[
+    { label: 'Legit.ng: FCCPC updates list of approved loan apps', url: 'https://www.legit.ng/business-economy/industry/1720684-fccpc-updates-list-approved-loan-apps-nigeria-digital-lending-regulation-resumes/', date: '2026-07-22' },
+    { label: 'Legit.ng: FCCPC data: top loan apps’ interest rates', url: 'https://www.legit.ng/business-economy/industry/1707263-new-fccpc-data-shows-top-10-loan-apps-nigeria-interest-rates/', date: '2026-04-26' },
+    { label: 'Nairametrics: Loan apps with the lowest rates, Q1 2026', url: 'https://nairametrics.com/2026/04/25/top-10-loan-apps-in-nigeria-with-the-lowest-interest-rates-q1-2026/', date: '2026-04-25' },
+    { label: 'Techpoint Africa: X-raying predatory lending in Nigeria', url: 'https://techpoint.africa/insight/x-raying-predatory-lending-nigeria/' },
+    { label: 'Google Play: Financial services policy', url: 'https://support.google.com/googleplay/android-developer/answer/9876821?hl=en' },
+  ]}>
+  <div class="callout warn"><strong>Reported figures. Check before you borrow.</strong> Rates below come from lenders’ disclosures and Nigerian press reports, which often disagree. Your actual offer depends on your profile. We have not yet independently verified each entry against the live <a href={LENDERS_REVIEW.registerUrl} rel="nofollow noopener" target="_blank">FCCPC register</a> and app-store listings; each profile will show the date once we do. Inclusion is not an endorsement.</div>
+
+  <h2>What we found across the market</h2>
+  <ul>
+    <li><strong>Monthly rates range from about 2% to 30%.</strong> That is roughly 25% to well over 200% a year. A Techpoint analysis found average APRs as high as 250% presented as monthly rates averaging about 20%.</li>
+    <li><strong>The app is often not the lender.</strong> Many apps are run by or for a CBN-licensed microfinance bank. Your contract is with that bank, so check its name on the loan agreement.</li>
+    <li><strong>Play Store disclosures and marketing disagree.</strong> Many apps disclose a “91-day minimum, 36% maximum APR” on Google Play while advertising monthly ceilings of 15–30% elsewhere. Always use the figures in your actual offer, then run them through our <a href="/calculators/loan-app-cost">loan app calculator</a>.</li>
+    <li>{LENDERS_REVIEW.registerNote}</li>
+  </ul>
+
+  <h2>Fact sheets</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>App</th><th>Licensed lender</th><th>Rates (as reported)</th><th>FCCPC status (as reported)</th></tr></thead>
+    <tbody>
+      {LENDERS.map((l) => (
+        <tr><td><a href={`/loan-apps/${l.slug}`}><strong>{l.name}</strong></a></td><td>{l.legalEntity}<br /><span class="hint">{l.licence}</span></td><td>{l.rates}</td><td>{l.fccpc}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2>How to check any loan app in two minutes</h2>
+  <ol>
+    <li>Find the <strong>legal lender’s name</strong> in the app’s terms or Play Store “About”.</li>
+    <li>Search that name on the <a href={LENDERS_REVIEW.registerUrl} rel="nofollow noopener" target="_blank">FCCPC register of digital lenders</a>. If it is a bank or MFB, check the CBN’s list of licensed institutions.</li>
+    <li>Install only from Google Play or the App Store. Apps offered only as an APK download are a red flag. Many delisted operators moved to APKs.</li>
+    <li>Refuse any app that asks for your contacts, photos or call logs. Google Play bans this for loan apps.</li>
+    <li>Get the full cost in writing before disbursement, then compare it with our <a href="/calculators/compare-loans">offer comparison tool</a>.</li>
+  </ol>
+  <p>See also: <a href="/loan-app-safety">Loan app safety guide</a> · <a href="/your-rights">Your rights under the DEON Regulations</a> · <a href="/how-to-complain">How to complain</a>.</p>
+  <p class="hint">Are you a lender listed here and see an error? <a href="/contact">Send us a correction</a> with a public source and we will update the page with the date.</p>
+</Page>

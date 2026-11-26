@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { TOOLS, getTool, CATEGORY_LABEL } from '../../lib/tools';
+import { SITE, formatDate } from '../../data/site';
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { slug: t.slug } }));
+}
+const tool = getTool(Astro.params.slug!)!;
+const related = tool.related.map(getTool).filter(Boolean);
+const url = `${SITE.url}/calculators/${tool.slug}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any (web browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+    publisher: { '@id': `${SITE.url}/#org` },
+    dateModified: SITE.lastReviewed,
+  },
+  ...(tool.faqs.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: tool.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }]
+    : []),
+];
+---
+<Base title={tool.title} description={tool.description} jsonLd={jsonLd}
+  crumbs={[{ name: 'Calculators', href: '/calculators' }, { name: tool.name, href: `/calculators/${tool.slug}` }]}>
+  <div class="page-head">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/calculators">Calculators</a></li><li>{CATEGORY_LABEL[tool.category]}</li></ol>
+      <h1>{tool.h1}</h1>
+      <p class="lead">{tool.intro}</p>
+      <p class="meta-line">Free · No sign-up · Nothing you type leaves your device · Reviewed {formatDate(SITE.lastReviewed)}</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:28px">
+    <div class="tool-layout">
+      <div><Calculator tool={tool} /></div>
+      <aside class="prose" style="font-size:16px">
+        <h2 style="margin-top:0">How this calculator works</h2>
+        <Fragment set:html={tool.howItWorks} />
+        <div class="callout warn"><strong>Estimates, not offers.</strong> We are not a lender. Always ask the lender for the full cost in writing (rate, method and every fee) before you sign. <a href="/methodology">Our formulas</a>.</div>
+      </aside>
+    </div>
+
+    {tool.faqs.length > 0 && (
+      <section class="narrow" style="padding-bottom:0">
+        <h2 style="font-size:28px;margin-bottom:16px">Questions about this calculator</h2>
+        {tool.faqs.map((f) => (
+          <details class="callout"><summary style="font-weight:600;cursor:pointer">{f.q}</summary><p style="margin:10px 0 0;color:var(--ink-2)">{f.a}</p></details>
+        ))}
+      </section>
+    )}
+
+    <section>
+      <h2 style="font-size:24px;margin-bottom:14px">Related calculators</h2>
+      <div class="grid g4">
+        {related.map((r) => <a class="card" href={`/calculators/${r!.slug}`}><span class="ic">₦</span><h3>{r!.name}</h3><p>{r!.intro.slice(0, 110)}…</p></a>)}
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,58 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { getPost, type Post } from '../../lib/wp';
+import { SITE } from '../../data/site';
+
+const slug = Astro.params.slug!;
+let post: Post | null = null;
+let failed = false;
+try {
+  post = await getPost(slug);
+} catch {
+  failed = true;
+}
+if (!post && !failed) {
+  Astro.response.status = 404;
+} else if (failed) {
+  Astro.response.status = 503;
+  Astro.response.headers.set('Retry-After', '300');
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+}
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = `${SITE.url}/blog/${slug}`;
+const jsonLd = post
+  ? [{
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.seoDescription,
+      datePublished: post.date, dateModified: post.modified, mainEntityOfPage: url, inLanguage: 'en-NG',
+      image: post.image?.url, author: { '@type': 'Person', name: post.author }, publisher: { '@id': `${SITE.url}/#org` },
+    }]
+  : [];
+---
+{post ? (
+  <Base title={post.title} description={post.seoDescription} path={`/blog/${slug}`} ogType="article"
+    publishedTime={post.date} modifiedTime={post.modified} jsonLd={jsonLd}
+    crumbs={[{ name: 'Blog', href: '/blog' }, { name: post.title, href: `/blog/${slug}` }]}>
+    <article>
+      <div class="page-head"><div class="wrap narrow">
+        <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol>
+        {post.categories[0] && <span class="eyebrow" style="display:block;margin-top:14px">{post.categories[0].name}</span>}
+        <h1>{post.title}</h1>
+        <p class="meta-line">By {post.author} · Published <time datetime={post.date}>{fmt(post.date)}</time>{post.modified.slice(0, 10) !== post.date.slice(0, 10) && <> · Updated <time datetime={post.modified}>{fmt(post.modified)}</time></>}</p>
+      </div></div>
+      <div class="wrap narrow" style="padding-top:28px">
+        {post.image && <img src={post.image.url} alt={post.image.alt} width={post.image.width} height={post.image.height} style="border-radius:14px;margin-bottom:20px" />}
+        <div class="prose" set:html={post.content} />
+        <div class="callout" style="margin-top:32px">This article is general information, not financial advice. NairaLoanCalc is not a lender. <a href="/editorial-policy">Editorial policy</a> · <a href="/calculators">Try our calculators</a></div>
+      </div>
+    </article>
+  </Base>
+) : (
+  <Base title={failed ? 'Blog temporarily unavailable' : 'Post not found'} description="This blog post could not be loaded." noindex>
+    <div class="page-head"><div class="wrap">
+      <h1>{failed ? 'Blog temporarily unavailable' : 'Post not found'}</h1>
+      <p class="lead">{failed ? 'Please try again in a few minutes.' : 'This post may have moved or been removed.'} <a href="/blog">Back to the blog</a>.</p>
+    </div></div>
+  </Base>
+)}

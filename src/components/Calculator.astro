@@ -1,0 +1,184 @@
+---
+import { defaults, type Tool } from '../lib/tools';
+import { renderOutput, renderTable } from '../lib/render';
+import { esc } from '../lib/format';
+interface Props { tool: Tool; compact?: boolean }
+const { tool, compact = false } = Astro.props;
+const out = tool.compute(defaults(tool));
+const groups = [...new Set(tool.fields.map((f) => f.group ?? ''))];
+const fmtMoney = (v: unknown) => (Number(v) ? Number(v).toLocaleString('en-NG') : '');
+---
+<div class="calc" data-tool={tool.slug}>
+  <div class="calc-head"><h2>{compact ? tool.name : 'Your numbers'}</h2><small>Runs on your device</small></div>
+  {tool.presets && (
+    <div class="presets" role="group" aria-label="Typical offers">
+      {tool.presets.map((p, i) => <button type="button" data-preset={JSON.stringify(p.values)} class={i === 0 ? 'on' : ''}>{p.label}</button>)}
+    </div>
+  )}
+  <form class="form" onsubmit="return false" novalidate>
+    {groups.map((g) => (
+      <>
+        {g && <p class="field full lbl" style="margin:8px 0 -4px;font:600 13px var(--mono);text-transform:uppercase;color:var(--brand)">{g}</p>}
+        {tool.fields.filter((f) => (f.group ?? '') === g).map((f) => {
+          const id = `${tool.slug}-${f.id}`;
+          return (
+            <div class={`field${f.full ? ' full' : ''}`}>
+              {f.kind === 'check' ? (
+                <label class="check-row"><input type="checkbox" name={f.id} id={id} checked={Boolean(f.default)} /> {f.label}</label>
+              ) : f.kind === 'seg' ? (
+                <>
+                  <span class="lbl" id={`${id}-l`}>{f.label}</span>
+                  <div class="seg" role="radiogroup" aria-labelledby={`${id}-l`} data-seg={f.id}>
+                    {f.options!.map(([v, l]) => <button type="button" role="radio" aria-checked={String(v === f.default)} class={v === f.default ? 'on' : ''} data-v={v}>{l}</button>)}
+                  </div>
+                  <input type="hidden" name={f.id} value={String(f.default)} />
+                </>
+              ) : (
+                <>
+                  <label for={id}>{f.label}</label>
+                  <div class="input">
+                    {f.kind === 'money' && <span aria-hidden="true">₦</span>}
+                    {f.kind === 'select' ? (
+                      <select id={id} name={f.id}>{f.options!.map(([v, l]) => <option value={v} selected={v === f.default}>{l}</option>)}</select>
+                    ) : f.kind === 'date' ? (
+                      <input id={id} name={f.id} type="date" value={String(f.default)} />
+                    ) : (
+                      <input id={id} name={f.id} inputmode={f.kind === 'money' ? 'numeric' : 'decimal'} autocomplete="off"
+                        data-kind={f.kind} value={f.kind === 'money' ? fmtMoney(f.default) : String(f.default)} />
+                    )}
+                    {f.suffix && <span>{f.suffix}</span>}
+                  </div>
+                </>
+              )}
+              {f.hint && <span class="hint">{f.hint}</span>}
+            </div>
+          );
+        })}
+      </>
+    ))}
+  </form>
+  <div class="result" aria-live="polite">
+    <div data-out set:html={renderOutput(out)} />
+    <div class="actions">
+      <button type="button" class="btn btn-sm btn-wa" data-act="whatsapp">Share on WhatsApp</button>
+      <button type="button" class="btn btn-sm btn-dark" data-act="link">Copy link</button>
+      <button type="button" class="btn btn-sm btn-dark" data-act="print">Print / PDF</button>
+      <button type="button" class="btn btn-sm btn-dark" data-act="save">Save on this device</button>
+      {out.table && <button type="button" class="btn btn-sm btn-dark" data-act="csv">Download CSV</button>}
+    </div>
+  </div>
+</div>
+<div data-table-for={tool.slug} set:html={renderTable(out)} />
+<script>
+  import { getTool, type Values } from '../lib/tools';
+  import { renderOutput, renderTable, tableToCsv } from '../lib/render';
+
+  const num = (s: string) => parseFloat(String(s).replace(/[^\d.\-]/g, ''));
+
+  document.querySelectorAll<HTMLElement>('.calc[data-tool]').forEach((root) => {
+    const tool = getTool(root.dataset.tool!)!;
+    const form = root.querySelector('form')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const tableHost = document.querySelector<HTMLElement>(`[data-table-for="${tool.slug}"]`);
+    let last: ReturnType<typeof tool.compute> | null = null;
+
+    const read = (): Values => {
+      const v: Values = {};
+      for (const f of tool.fields) {
+        const el = form.elements.namedItem(f.id) as HTMLInputElement | HTMLSelectElement | null;
+        if (!el) continue;
+        if (f.kind === 'check') v[f.id] = (el as HTMLInputElement).checked;
+        else if (f.kind === 'select' || f.kind === 'seg' || f.kind === 'date') v[f.id] = el.value;
+        else {
+          let x = num(el.value);
+          if (!Number.isFinite(x)) x = 0;
+          if (f.min !== undefined) x = Math.max(f.min, x);
+          if (f.max !== undefined) x = Math.min(f.max, x);
+          v[f.id] = x;
+        }
+      }
+      return v;
+    };
+    const write = (vals: Values) => {
+      for (const [k, val] of Object.entries(vals)) {
+        const f = tool.fields.find((x) => x.id === k);
+        const el = form.elements.namedItem(k) as HTMLInputElement | null;
+        if (!f || !el) continue;
+        if (f.kind === 'check') el.checked = Boolean(val);
+        else if (f.kind === 'money') el.value = Number(val) ? Number(val).toLocaleString('en-NG') : '0';
+        else el.value = String(val);
+        if (f.kind === 'seg') root.querySelectorAll<HTMLButtonElement>(`[data-seg="${k}"] button`).forEach((b) => { b.classList.toggle('on', b.dataset.v === val); b.setAttribute('aria-checked', String(b.dataset.v === val)); });
+      }
+    };
+    const run = () => {
+      try {
+        last = tool.compute(read());
+        out.innerHTML = renderOutput(last);
+        if (tableHost) tableHost.innerHTML = renderTable(last);
+      } catch {
+        out.innerHTML = '<p class="verdict-text">Check your numbers. Some values are missing or out of range.</p>';
+      }
+    };
+
+    // restore from URL (?amount=…&rate=…) so results can be shared
+    const params = new URLSearchParams(location.search);
+    const fromUrl: Values = {};
+    tool.fields.forEach((f) => { if (params.has(f.id)) fromUrl[f.id] = f.kind === 'check' ? params.get(f.id) === '1' : params.get(f.id)!; });
+    if (Object.keys(fromUrl).length) { write(fromUrl); root.querySelectorAll('.presets button').forEach((b) => b.classList.remove('on')); }
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.dataset.kind === 'money') {
+        const pos = t.value.length - (t.selectionStart ?? 0);
+        const x = num(t.value);
+        t.value = Number.isFinite(x) ? Math.round(x).toLocaleString('en-NG') : '';
+        const p = Math.max(0, t.value.length - pos);
+        t.setSelectionRange(p, p);
+      }
+      root.querySelectorAll('.presets button').forEach((b) => b.classList.remove('on'));
+      run();
+    });
+    form.addEventListener('change', run);
+    root.querySelectorAll<HTMLElement>('[data-seg]').forEach((seg) => seg.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      write({ [seg.dataset.seg!]: b.dataset.v! });
+      run();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('.presets button').forEach((x) => x.classList.toggle('on', x === b));
+      write(JSON.parse(b.dataset.preset!));
+      run();
+    }));
+
+    const shareUrl = () => {
+      const p = new URLSearchParams();
+      Object.entries(read()).forEach(([k, v]) => p.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)));
+      return `${location.origin}${location.pathname}?${p}`;
+    };
+    root.querySelector('.actions')!.addEventListener('click', async (e) => {
+      const act = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]')?.dataset.act;
+      if (!act) return;
+      if (!last) run();
+      if (act === 'whatsapp') {
+        const text = `${tool.name}: ${last!.headlineLabel} ${last!.headline}${last!.verdict ? ` (${last!.verdict.label})` : ''}. Check yours: ${shareUrl()}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      } else if (act === 'link') {
+        await navigator.clipboard?.writeText(shareUrl());
+        (e.target as HTMLElement).textContent = 'Link copied ✓';
+      } else if (act === 'print') window.print();
+      else if (act === 'csv') {
+        const blob = new Blob([tableToCsv(last!)], { type: 'text/csv' });
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${tool.slug}-schedule.csv` });
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } else if (act === 'save') {
+        const saved = JSON.parse(localStorage.getItem('nlc:saved') || '[]');
+        saved.unshift({ tool: tool.slug, name: tool.name, url: shareUrl(), headline: `${last!.headlineLabel}: ${last!.headline}`, at: new Date().toISOString() });
+        localStorage.setItem('nlc:saved', JSON.stringify(saved.slice(0, 50)));
+        (e.target as HTMLElement).textContent = 'Saved on this device ✓';
+      }
+    });
+    run();
+  });
+</script>

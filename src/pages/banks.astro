@@ -1,0 +1,70 @@
+---
+import Page from '../layouts/Page.astro';
+import { MARKET } from '../data/site';
+---
+<Page title="Bank Loans in Nigeria 2026: Rates, Fees & How Banks Price Loans"
+  description="How Nigerian banks price personal, payday, car, mortgage and SME loans in 2026, with published rates from GTBank, Access, UBA, FCMB, Sterling and Zenith."
+  h1="Bank loans in Nigeria: rates, fees and how banks decide"
+  lead="Banks are usually the cheapest regulated lenders for salaried workers, but short payday products cost far more than their headline percentage suggests."
+  eyebrow="Commercial banks" crumbs={[{ name: 'Bank loans', href: '/banks' }]} wide
+  sources={[
+    { label: 'ThisDay: Average maximum lending rate rises to 32.62% (CBN data)', url: 'https://www.thisdaylive.com/2026/10/26/despite-cut-in-mpr-average-maximum-lending-rate-rises-to-32-62/', date: '2026-10-26' },
+    { label: 'P.M. News: CBN keeps interest rate at 23%', url: 'https://pmnewsnigeria.com/2026/11/24/cbn-keeps-interest-rate-at-23-as-mpc-maintains-tight-monetary-stance/', date: '2026-11-24' },
+    { label: 'Nairametrics: 364-day NTB stop rate', url: 'https://nairametrics.com/2026/11/12/ntb-investors-pour-n1-08-trillion-on-364-day-bill-179-85-of-n600-billion-offer/', date: '2026-11-12' },
+    { label: 'Nairametrics: Bank lending rates: GTBank, Zenith, Access compared', url: 'https://nairametrics.com/2026/06/20/nigerian-bank-lending-rates-how-gtbank-zenith-access-compare-in-june-2026/', date: '2026-06-20' },
+    { label: 'Access Bank: PayDay Loan FAQs', url: 'https://www.accessbankplc.com/access/media/documents/PayDay-Loan-FAQs-May-2024.pdf', date: '2024-05-01' },
+    { label: 'UBA: Click Credit Plus terms & conditions', url: 'https://www.ubagroup.com/nigeria/wp-content/uploads/sites/2/2025/10/CLICK-CREDIT-PLUS-T-C.pdf', date: '2025-10-01' },
+    { label: 'FCMB: FastCash terms', url: 'https://www.fcmb.com/fastcash-loan/terms.html' },
+    { label: 'Sterling Bank: Loans', url: 'https://sterling.ng/loan/' },
+    { label: 'GTBank: QuickCredit', url: 'https://gtbank.com/quickcredit' },
+    { label: 'CBN: Guide to Charges by Banks, Other Financial and Non-Bank Financial Institutions (effective 1 Jan 2020)', url: 'https://www.cbn.gov.ng/Out/2022/CCD/Guide%20to%20Charges%20by%20Banks%20Other%20Financial%20and%20Non-Financial%20Institutions%20eff%20Jan%201%202020.pdf' },
+    { label: 'CBN: Operational Guidelines on Global Standing Instruction (Individuals)', url: 'https://www.cbn.gov.ng/Out/2020/CCD/CBN%20-%20Operational%20Guidelines%20on%20Global%20Standing%20Instructions%20GSI%20-%20Individuals.pdf' },
+    { label: 'Nairametrics: CBN proposed Guide to Charges (exposure draft)', url: 'https://nairametrics.com/2026/04/23/cbn-caps-bank-fees-mandates-transparency-in-proposed-guidelines/', date: '2026-04-23' },
+  ]}>
+  <h2>How banks price a loan</h2>
+  <p>Loan prices follow a chain that starts with the Central Bank of Nigeria:</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Step</th><th class="num">Latest</th><th>What it means for you</th></tr></thead>
+    <tbody>
+      <tr><td>CBN Monetary Policy Rate (MPR)</td><td class="num">{MARKET.mpr.value}%</td><td>The benchmark. Held at 23% on 24 Nov 2026 after a cut from 26.5% in September.</td></tr>
+      <tr><td>364-day Treasury bill</td><td class="num">{MARKET.tbill364.value}%</td><td>What banks earn lending to government, risk-free. Loans to you must beat this.</td></tr>
+      <tr><td>Average prime lending rate</td><td class="num">{MARKET.primeLending.value}%</td><td>Charged to the banks’ best corporate customers ({MARKET.primeLending.month}).</td></tr>
+      <tr><td>Average maximum lending rate</td><td class="num">{MARKET.maxLending.value}%</td><td>Charged to riskier borrowers ({MARKET.maxLending.month}). Most consumer loans are priced at or near this level.</td></tr>
+    </tbody>
+  </table></div>
+  <p>We use the maximum lending rate as our “fair” threshold: a true yearly cost at or below it is in line with regulated bank lending.</p>
+
+  <h2>Published bank loan products (2025–2026)</h2>
+  <div class="callout warn">Rates change often and depend on your employer and account history. Figures are from the banks’ own documents where available, otherwise from reputable press. Confirm with the bank.</div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Bank &amp; product</th><th>Price as published</th><th>Terms</th><th>Method</th></tr></thead>
+    <tbody>
+      <tr><td><strong>GTBank QuickCredit</strong></td><td>2.95% a month (~35.4% a year) + 1% insurance</td><td>Up to 12 months</td><td>Monthly instalments</td></tr>
+      <tr><td><strong>Access Bank PayDay</strong></td><td>7% flat</td><td>30 days; repaid from next salary</td><td>Flat</td></tr>
+      <tr><td><strong>UBA Click Credit Plus</strong></td><td>10%–15% flat + 1% management + 1% insurance, taken upfront; 0.5% a day on missed repayments</td><td>30 days</td><td>Flat, upfront</td></tr>
+      <tr><td><strong>FCMB FastCash</strong></td><td>16% per disbursal, taken upfront</td><td>Up to ₦500,000</td><td>Flat, upfront</td></tr>
+      <tr><td><strong>Sterling payroll personal loan</strong></td><td>39% a year + 1% management + 2% insurance</td><td>₦5m–₦60m by employer category; 36–60 months; repayment ≤ 33.3% of net pay (40% pensioners)</td><td>Reducing balance</td></tr>
+      <tr><td><strong>Sterling Specta</strong></td><td>40%–44% a year</td><td>Self-employed (Xtreme)</td><td>Reducing balance</td></tr>
+      <tr><td><strong>Sterling car loan</strong></td><td>39% a year</td><td>20%–30% down payment</td><td>Reducing balance</td></tr>
+      <tr><td><strong>Sterling mortgage</strong></td><td>32% a year</td><td>30% equity; no prepayment penalty</td><td>Reducing balance</td></tr>
+      <tr><td><strong>Zenith MSME loan</strong></td><td>27% a year (reported June 2026)</td><td>Business customers</td><td>Not published</td></tr>
+    </tbody>
+  </table></div>
+  <p>Try these in the <a href="/calculators/salary-advance">salary advance calculator</a> (payday products) or the <a href="/calculators/loan-repayment">loan repayment calculator</a> (term loans). A 7% flat fee on a 30-day loan is roughly 85% a year before compounding, and over 120% effective.</p>
+
+  <h2>What banks check</h2>
+  <ul>
+    <li><strong>Salary account and employer.</strong> Most personal loans require your salary to be paid into the bank; limits depend on whether your employer is on the bank’s approved list.</li>
+    <li><strong>Credit bureau report.</strong> Banks check CRC, FirstCentral and CreditRegistry. Defaults with loan apps increasingly appear here, so <a href="/credit-report">get your free report</a>.</li>
+    <li><strong>Debt-to-income.</strong> Total repayments are typically capped at about one third of net monthly pay. There is no single CBN rule; each bank sets its own. <a href="/calculators/affordability">Check your limit</a>.</li>
+  </ul>
+
+  <h2>Rules that protect bank borrowers</h2>
+  <ul>
+    <li><strong>1% management fee cap.</strong> The CBN Guide to Charges (in force since 1 January 2020) caps the loan management fee at 1% of principal, charged once.</li>
+    <li><strong>APR disclosure (proposed).</strong> A CBN exposure draft of a new Guide to Charges (April 2026) would require all lending rates and fees to be quoted as an APR. Reports conflict on whether it is final, so ask your bank for the APR anyway.</li>
+    <li><strong>Early repayment.</strong> The CBN Consumer Protection Regulations 2019 bar early-liquidation fees on variable-rate consumer and SME loans.</li>
+    <li><strong>Global Standing Instruction (GSI).</strong> If you default, the lending bank can recover overdue principal and interest (not penalty charges) from your accounts in other banks, linked by BVN. Since a 2022 amendment this can continue until the loan is fully repaid. GSI covers banks and, increasingly, MFBs; most non-bank fintechs are outside it.</li>
+    <li><strong>Complaints.</strong> Banks must acknowledge a complaint within 3 days and resolve it within about two weeks before you escalate to the CBN. <a href="/how-to-complain">How to complain</a>.</li>
+  </ul>
+</Page>

@@ -1,0 +1,53 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Government Loans in Nigeria 2026: NELFUND, NHF, MREIF, BOI"
+  description="Nigeria’s government-backed loans in 2026: NELFUND student loans, NHF 6% and MREIF 9.75% mortgages, BOI, DBN and CREDICORP: who qualifies and how to apply."
+  h1="Government loan schemes in Nigeria"
+  lead="Government-backed credit is often far cheaper than market loans, but each scheme has strict eligibility and works through specific channels. Beware anyone charging to “process” them."
+  eyebrow="Government schemes" crumbs={[{ name: 'Government loans', href: '/government-loans' }]}
+  article
+  sources={[
+    { label: 'Nairametrics: NELFUND disbursements hit ₦372.62bn', url: 'https://nairametrics.com/2026/10/04/nelfund-student-loan-disbursements-hit-n372-62-billion/', date: '2026-10-04' },
+    { label: 'Gazette NGR: Student loan repayment begins two years after NYSC', url: 'https://gazettengr.com/student-loan-repayment-begins-two-years-after-nysc-by-salary-deductions-from-employers/', date: '2026-07-01' },
+    { label: 'FMBN: NHF mortgage loan', url: 'https://fmbn.gov.ng/products/nhf_mortgage_loan' },
+    { label: 'State House: MREIF mortgage rate', url: 'https://statehouse.gov.ng/?p=65429', date: '2025-07-01' },
+    { label: 'BOI: Product brochure', url: 'https://www.boi.ng/wp-content/uploads/2025/11/Product-Brochure-Latest.pdf', date: '2025-11-01' },
+    { label: 'BOI: On-lending through commercial banks', url: 'https://www.boi.ng/products/on-lending-to-smes-through-commercial-banks/' },
+    { label: 'DBN: Offerings', url: 'https://www.devbankng.com/offerings' },
+    { label: 'Nairametrics: CREDICORP board inaugurated after ₦37bn disbursed', url: 'https://nairametrics.com/2026/02/26/fg-inaugurates-credicorp-board-after-n37bn-consumer-credit-disbursement-in-1-year/', date: '2026-02-26' },
+    { label: 'BusinessDay: ₦10bn credit scheme for CNG conversions', url: 'https://businessday.ng/business-economy/article/nigeria-launches-n10-billion-credit-scheme-for-cng-vehicle-conversions/' },
+  ]}>
+  <div class="callout danger"><strong>Never pay to apply.</strong> NELFUND, NHF and CREDICORP applications go through official portals or accredited institutions. Anyone asking for a fee to “fast-track” approval is likely a scammer.</div>
+
+  <h2 id="nelfund">NELFUND student loans</h2>
+  <ul>
+    <li><strong>Interest-free</strong>, under the Students Loan (Access to Higher Education) Act 2024. The Nigerian Education Loan Fund was set up on 3 April 2024.</li>
+    <li>Covers tuition (paid directly to the institution) and an upkeep allowance paid to the student.</li>
+    <li><strong>Repayment</strong> starts two years after NYSC, at 10% of salary deducted by your employer; self-employed borrowers remit 10% of income themselves. If you are unemployed at that point you cannot be compelled to pay.</li>
+    <li>By 29 September 2026 about ₦372.6 billion had been disbursed (₦192.9bn in fees to 319 institutions and ₦179.7bn in upkeep), with about 1.66 million applications processed.</li>
+    <li>Apply only at the official portal, nelf.gov.ng. <a href="/calculators/student-loan">Estimate your repayment</a>.</li>
+  </ul>
+
+  <h2 id="nhf">National Housing Fund (NHF) mortgage</h2>
+  <ul>
+    <li><strong>6% a year</strong>, up to <strong>₦50 million</strong> (raised from ₦15m in February 2025), for up to 30 years.</li>
+    <li>For NHF contributors (2.5% of basic salary) with at least six months of contributions; repayment capped at about one third of income; once per lifetime.</li>
+    <li>Apply through an FMBN-accredited Primary Mortgage Bank, which borrows from FMBN at 4%. <a href="/calculators/mortgage">Mortgage calculator</a>.</li>
+  </ul>
+
+  <h2 id="mreif">MREIF mortgages</h2>
+  <p>The Ministry of Finance Real Estate Investment Fund backs bank-originated mortgages at <strong>9.75% fixed</strong> (cut from 12% in July 2025), with 10% equity, tenures up to 20 years and loans up to ₦100 million. A May 2026 rating report describes 9.75% as a target linked to market conditions, so confirm the current rate with a participating lender.</p>
+
+  <h2 id="boi">Bank of Industry (BOI)</h2>
+  <p>BOI lends to registered companies (mainly manufacturers and processors), not individuals, from about ₦5 million with security required. Some products are priced at 9% a year all-inclusive; working capital through partner commercial banks is priced at the CBN policy rate plus 6% (about 29% at today’s 23% MPR).</p>
+
+  <h2 id="dbn">Development Bank of Nigeria (DBN)</h2>
+  <p>DBN does not lend to the public directly. It provides longer-term funds to participating banks and microfinance banks, which lend on to small businesses at rates they set. Ask your bank or MFB whether a loan is DBN-funded.</p>
+
+  <h2 id="credicorp">CREDICORP (Consumer Credit Corporation)</h2>
+  <p>Set up in 2024, CREDICORP funds and guarantees partner lenders rather than lending directly. It disbursed about ₦37 billion to over 200,000 Nigerians in its first year (to February 2026), through schemes for locally made goods, vehicles and devices. Rates are set by the partner lender. There is no single CREDICORP rate.</p>
+
+  <h2 id="cng">CNG vehicle conversion credit</h2>
+  <p>Conversion loans have been advertised “from 9%”, but other reports price schemes at 15%–20% with repayment over up to six months. Confirm the rate and lender before you commit.</p>
+</Page>

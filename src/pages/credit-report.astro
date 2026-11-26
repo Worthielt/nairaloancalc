@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Free Credit Report in Nigeria: CRC, FirstCentral, CreditRegistry"
+  description="Get your free annual credit report from Nigeria’s licensed credit bureaus, learn to read it, and dispute wrong entries under the Credit Reporting Act 2017."
+  h1="Get your free credit report"
+  lead="Banks check your credit history before lending. Loan-app defaults increasingly show up there. Check yours once a year. It’s free."
+  eyebrow="Credit reports" crumbs={[{ name: 'Credit report', href: '/credit-report' }]} article
+  sources={[
+    { label: 'Lendsqr: Nigeria Credit Reporting Act explained', url: 'https://blog.lendsqr.com/everything-to-know-about-the-nigeria-credit-reporting-act/' },
+    { label: 'TechCabal: Lendsqr makes credit bureau reporting free', url: 'https://techcabal.com/2025/10/01/lendsqr-credit-bureau-reporting/', date: '2025-10-01' },
+    { label: 'CRC Credit Bureau', url: 'https://www.crccreditbureau.com/' },
+  ]}>
+  <h2>Your rights under the Credit Reporting Act 2017</h2>
+  <ul>
+    <li>One <strong>free credit report a year</strong> from each licensed bureau.</li>
+    <li>The right to <strong>dispute</strong> wrong information; disputes are reportedly to be resolved within 10 working days (section references unverified).</li>
+    <li>Lenders need a lawful purpose to check your report.</li>
+  </ul>
+
+  <h2>The three licensed bureaus</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Bureau</th><th>Website</th><th>Disputes</th></tr></thead>
+    <tbody>
+      <tr><td>CRC Credit Bureau</td><td>crccreditbureau.com</td><td>support@crccreditbureau.com · +234 807 209 0622</td></tr>
+      <tr><td>FirstCentral Credit Bureau</td><td>firstcentralcreditbureau.com</td><td>See the bureau’s website</td></tr>
+      <tr><td>CreditRegistry</td><td>creditregistry.com</td><td>See the bureau’s website</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Request reports only on the bureaus’ official websites. You will need to verify your identity. Never share your BVN through third-party links.</p>
+
+  <h2>What to look for</h2>
+  <ul>
+    <li>Loans you don’t recognise, which could be identity fraud.</li>
+    <li>Loans you repaid still shown as outstanding or overdue.</li>
+    <li>Wrong amounts or dates.</li>
+  </ul>
+  <p>Ask the lender to correct its report, and file a dispute with the bureau with your evidence (repayment receipts, statements).</p>
+</Page>

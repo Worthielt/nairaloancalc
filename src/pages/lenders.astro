@@ -1,0 +1,46 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Types of Lenders in Nigeria: Banks, MFBs, Apps, Co-ops"
+  description="Who lends money in Nigeria and how each is regulated and priced: banks, microfinance banks, loan apps, cooperatives, payroll lenders and development banks."
+  h1="Types of lenders in Nigeria"
+  lead="Know who you are borrowing from. Each type of lender is regulated differently, quotes interest differently and protects you differently."
+  eyebrow="Lenders" crumbs={[{ name: 'Lenders', href: '/lenders' }]} wide
+  sources={[
+    { label: 'TheCable: CBN revokes licences of 46 microfinance banks', url: 'https://www.thecable.ng/breaking-cbn-revokes-licences-of-46-microfinance-banks/', date: '2026-07-01' },
+    { label: 'Kiva: LAPO partner profile (effective rate estimate)', url: 'https://www.kiva.org/partners/20' },
+    { label: 'UNN Staff Cooperative: loan FAQs (example bylaws)', url: 'https://www.unn.edu.ng/wp-content/uploads/2021/10/FAQs.pdf', date: '2021-10-01' },
+    { label: 'FCCPC: Digital lending regulations press release', url: 'https://www.fccpc.gov.ng/media/press-releases/digital-lending-fccpc-tackles-abuses-issues-landmark-regulations/', date: '2025-09-03' },
+    { label: 'DBN: Offerings', url: 'https://www.devbankng.com/offerings' },
+    { label: 'BOI: On-lending to SMEs through commercial banks', url: 'https://www.boi.ng/products/on-lending-to-smes-through-commercial-banks/' },
+  ]}>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Lender type</th><th>Regulator</th><th>How rates are usually quoted</th><th>Typical cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Commercial banks</strong></td><td>CBN</td><td>Yearly, reducing balance (term loans); flat per 30 days (payday)</td><td>~27%–44% a year; payday 7%–16% per month</td></tr>
+      <tr><td><strong>Microfinance banks (MFBs)</strong></td><td>CBN</td><td>Monthly, often flat</td><td>~2.5%–6% a month</td></tr>
+      <tr><td><strong>Digital lenders / loan apps</strong></td><td>FCCPC (DEON 2025); CBN if bank-licensed</td><td>Daily or monthly</td><td>~2%–30% a month</td></tr>
+      <tr><td><strong>Cooperatives</strong></td><td>State cooperative laws</td><td>Flat, set in bylaws</td><td>Often lowest; tied to your savings</td></tr>
+      <tr><td><strong>Mortgage banks (PMBs)</strong></td><td>CBN; FMBN for NHF</td><td>Yearly, reducing</td><td>NHF 6%; MREIF 9.75%; commercial ~32%</td></tr>
+      <tr><td><strong>Development banks (BOI, DBN)</strong></td><td>CBN / Federal Government</td><td>Yearly, often via partner banks</td><td>BOI some products 9%; MPR + 6% via banks</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Commercial banks</h2>
+  <p>Deposit-taking banks licensed by the CBN. Salary and personal loans are usually priced as yearly rates on a reducing balance; short digital “payday” loans charge a flat percentage per month, often taken upfront. Banks can use the CBN’s Global Standing Instruction to recover defaulted loans from your other bank accounts. <a href="/banks">See bank products and rates</a>.</p>
+
+  <h2>Microfinance banks</h2>
+  <p>CBN-licensed banks serving individuals and small businesses, including many loan apps. They are faster than commercial banks but commonly quote flat monthly rates. For example, 2.95% a month flat was LAPO’s published rate for public-sector loans in 2023, which an independent rating estimated at about 72% a year effective. Licences change: the CBN revoked 46 MFB licences effective 1 July 2026, so check your MFB is still licensed. Convert any flat rate with our <a href="/calculators/flat-vs-reducing">flat vs reducing calculator</a>.</p>
+
+  <h2>Digital lenders and loan apps</h2>
+  <p>Consumer lenders operating through apps, USSD, websites or airtime/data credit must be approved by the Federal Competition and Consumer Protection Commission (FCCPC) under the Digital, Electronic, Online or Non-Traditional (DEON) Consumer Lending Regulations 2025. Many are themselves MFBs. <a href="/loan-apps">Loan app fact sheets</a> · <a href="/loan-app-safety">Safety guide</a>.</p>
+
+  <h2>Cooperatives and thrift groups</h2>
+  <p>Staff and community cooperatives lend to members, usually a multiple of what you have saved, at a flat rate set in the bylaws. For example, one university staff cooperative charges 11% plus a 1% handling charge, with guarantors needed above your savings balance. Rotating savings groups (ajo, esusu) charge no interest but offer no formal legal protection.</p>
+
+  <h2>Payroll lenders</h2>
+  <p>Some lenders recover repayments directly from your salary through payroll platforms such as Remita or IPPIS deductions for public servants. Deductions are taken before you are paid, so check the total does not exceed about a third of your net pay.</p>
+
+  <h2>Mortgage and development finance</h2>
+  <p>Primary Mortgage Banks originate National Housing Fund loans for the Federal Mortgage Bank of Nigeria. The Bank of Industry lends to registered companies (not individuals), and the Development Bank of Nigeria lends only through participating banks and MFBs, which set the final rate. <a href="/government-loans">Government loan schemes explained</a>.</p>
+</Page>

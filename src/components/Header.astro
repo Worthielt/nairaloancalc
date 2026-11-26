@@ -1,0 +1,31 @@
+---
+const links = [
+  { href: '/calculators', label: 'Calculators' },
+  { href: '/loan-apps', label: 'Loan apps' },
+  { href: '/banks', label: 'Bank loans' },
+  { href: '/lenders', label: 'Lenders' },
+  { href: '/your-rights', label: 'Your rights' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/blog', label: 'Blog' },
+];
+const here = Astro.url.pathname;
+---
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="/" aria-label="NairaLoanCalc home"><span class="mark" aria-hidden="true">₦</span><span>NairaLoanCalc<b>.ng</b></span></a>
+    <span class="spacer"></span>
+    <ul class="nav-links" id="nav-links">
+      {links.map((l) => <li><a href={l.href} aria-current={here.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    <span class="pill" title="We do not lend, broker or take commission">● Not a lender</span>
+    <button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const list = document.getElementById('nav-links');
+  btn?.addEventListener('click', () => {
+    const open = list!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

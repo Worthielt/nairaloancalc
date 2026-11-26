@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site';
+---
+<Page title="Terms of Use | NairaLoanCalc" description="Terms of use for NairaLoanCalc.ng, an independent information website, not a lender. Estimates only; not financial advice."
+  h1="Terms of use" crumbs={[{ name: 'Terms', href: '/terms' }]}>
+  <h2>What this site is</h2>
+  <p>NairaLoanCalc.ng, operated by {SITE.company}, provides free calculators and educational information about borrowing in Nigeria. By using the site you accept these terms.</p>
+  <h2>Not a lender, not advice</h2>
+  <p>We do not lend, broker, arrange, approve or guarantee any loan, and we do not endorse any lender. Content is general information, not financial, legal or tax advice. Consult a licensed adviser for your situation.</p>
+  <h2>Estimates only</h2>
+  <p>Results are estimates based on the inputs you provide and the formulas in our <a href="/methodology">methodology</a>. Lenders may calculate, round or charge differently. Always confirm figures with the lender in writing before you sign.</p>
+  <h2>Information about lenders and regulation</h2>
+  <p>Facts about lenders, rates and rules are sourced and dated but may change. We correct errors promptly when notified.</p>
+  <h2>Acceptable use</h2>
+  <p>Do not misuse the site, attempt to disrupt it, or scrape it at volume. You may link to and quote short extracts with attribution.</p>
+  <h2>Liability</h2>
+  <p>To the extent permitted by law, we are not liable for losses arising from reliance on the site. Nothing in these terms limits rights you have under the Federal Competition and Consumer Protection Act 2018.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
+  <p>See also our <a href="/privacy">privacy policy</a> and <a href="/disclaimer">disclaimer</a>.</p>
+</Page>

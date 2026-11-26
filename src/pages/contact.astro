@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site';
+---
+<Page title="Contact NairaLoanCalc" description="Contact the NairaLoanCalc team with questions, corrections or suggestions. We are not a lender and cannot arrange loans."
+  h1="Contact us" lead="Questions, corrections or suggestions about our calculators and guides. We read every message."
+  eyebrow="Contact" crumbs={[{ name: 'Contact', href: '/contact' }]}>
+  <div class="callout warn"><strong>We are not a lender.</strong> We cannot arrange, approve or recommend loans. Never send us your BVN, card details, PIN or passwords. We will never ask for them.</div>
+  <form id="contact" class="form" style="padding:0;margin-top:18px" onsubmit="return false">
+    <div class="field"><label for="c-name">Your name</label><div class="input"><input id="c-name" required autocomplete="name" /></div></div>
+    <div class="field"><label for="c-topic">Topic</label><div class="input"><select id="c-topic"><option>Correction</option><option>Calculator question</option><option>Suggestion</option><option>Lender correction (with source)</option><option>Other</option></select></div></div>
+    <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" rows="6" required style="border:1px solid var(--line);border-radius:10px;padding:12px;font:16px var(--sans)"></textarea></div>
+    <div class="field full"><button class="btn btn-primary" type="submit" style="justify-self:start">Send by email</button><span class="hint">Opens your email app addressed to {SITE.email}.</span></div>
+  </form>
+  <script define:vars={{ email: SITE.email }}>
+    document.getElementById('contact').addEventListener('submit', () => {
+      const n = document.getElementById('c-name').value, t = document.getElementById('c-topic').value, m = document.getElementById('c-msg').value;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`[${t}] from ${n}`)}&body=${encodeURIComponent(m)}`;
+    });
+  </script>
+</Page>
