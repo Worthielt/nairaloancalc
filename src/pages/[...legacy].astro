@@ -7,17 +7,7 @@
 export const prerender = false;
 import Base from '../layouts/Base.astro';
 import ToolGrid from '../components/ToolGrid.astro';
-import { TOOLS } from '../lib/tools';
-
-const REDIRECTS: Record<string, string> = {
-  '/faq': '/#faq',
-  '/login': '/saved',
-  '/signup': '/saved',
-  '/files': '/saved',
-  '/guides/how-loan-interest-is-calculated': '/guides/flat-vs-reducing-balance',
-  '/tools/insurance': '/calculators',
-};
-for (const t of TOOLS) for (const old of t.legacy ?? []) if (old !== '/') REDIRECTS[old] = `/calculators/${t.slug}`;
+import { REDIRECTS } from '../lib/redirects';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const to = REDIRECTS[path];
