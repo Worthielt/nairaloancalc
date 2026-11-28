@@ -16,7 +16,7 @@ Independent loan calculators and consumer-education site for Nigerians. Built wi
 | `npm run build` | Build the site into `dist/` |
 | `npm run seo-check` | Audit every built page: title, description, canonical, single H1, valid structured data, no duplicates |
 | `npm run verify` | Test + build + SEO audit — run before every deploy |
-| `npm start` | Run the production server (`node dist/server/entry.mjs`) |
+| `npm start` | Run the production server (`node server.mjs`, after `npm run build`) |
 
 ## Where things live
 
@@ -41,14 +41,16 @@ Independent loan calculators and consumer-education site for Nigerians. Built wi
 
 ## Deploying on Hostinger (Node.js web app)
 
-1. hPanel → **Websites → Add website → Node.js app** (or "Deploy Node.js app" on your plan).
-2. Connect your GitHub repository, or upload this `site` folder (without `node_modules` and `dist`).
-3. Settings:
-   - Node version: **22.x (22.23.4 or newer)**
-   - Install command: `npm install`
+1. hPanel → **Websites → Create site → Web App → Import your Git repository**, and pick `Worthielt/nairaloancalc`, branch `main`.
+2. Build and output settings:
+   - Framework preset: **Express** (a backend preset). Do **not** pick the frontend "Astro" preset: it serves files as a static site and you get **403 Forbidden**, because the pages are built into `dist/client` and the blog needs the running server.
+   - Node version: **24.x**. Astro needs Node 22.23.4 or newer, so 18.x and 20.x fail, and an older 22.x can fail too.
+   - Root directory: `./` (leave empty)
+   - Package manager: npm
    - Build command: `npm run build`
-   - Start command: `npm start`
-   - Environment variables: `HOST=0.0.0.0`, `PORT` = the port Hostinger assigns (often set automatically), and optionally `WP_URL=https://cms.nairaloancalc.ng`
+   - Entry file: `server.mjs`
+   - Environment variables: `WP_URL=https://cms.nairaloancalc.ng` (optional, it is the default). Hostinger sets `PORT` itself, and the app listens on all interfaces by default.
+3. If a deploy fails, open **Manage site → Deployments → the failed row → Build logs**. Runtime errors are under **Runtime logs**, or in File Manager at `domains/nairaloancalc.ng/hbuilds/current/nodejs/stderr.log`.
 4. Point the `nairaloancalc.ng` domain at the Node.js app, and make sure SSL (HTTPS) is on.
 5. Redirect `www.nairaloancalc.ng` → `nairaloancalc.ng` in hPanel so Google sees a single address.
 

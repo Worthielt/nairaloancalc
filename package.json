@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "start": "node dist/server/entry.mjs",
+    "start": "node server.mjs",
     "preview": "astro preview",
     "test": "vitest run",
     "seo-check": "node scripts/seo-check.mjs",
@@ -26,5 +26,6 @@
   },
   "devDependencies": {
     "vitest": "^5.1.2"
-  }
+  },
+  "main": "server.mjs"
 }

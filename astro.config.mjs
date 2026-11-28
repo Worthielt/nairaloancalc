@@ -11,6 +11,8 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'static',
   adapter: node({ mode: 'standalone' }),
+  // Listen on all interfaces so Hostinger's proxy can reach the app (HOST env still overrides).
+  server: { host: true },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404') && !page.includes('/saved'),
